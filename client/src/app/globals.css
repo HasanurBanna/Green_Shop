@@ -1,26 +1,1446 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================
+   01. THEME CONFIGURATION
+============================================================ */
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ============================================================
+   02. DESIGN TOKENS
+============================================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --primary: #00473e;
+  --primary-hover: #00382f;
+  --accent: #d1ac70;
+
+  /* Surfaces */
+  --background: #f8f7f4;
+  --foreground: #202522;
+  --card: #ffffff;
+  --secondary: #eeeee9;
+  --muted: #eeeee9;
+  --border: #e5e3dc;
+
+  /* Semantic */
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #202522;
+  --card-foreground: #202522;
+  --muted-foreground: #737872;
+  --accent-foreground: #202522;
+  --popover: #ffffff;
+  --popover-foreground: #202522;
+  --input: #e5e3dc;
+  --ring: #00473e;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --success: #287a50;
+  --warning: #a66b17;
+
+  /* Fashion palette */
+  --sage: #dce5dc;
+  --olive: #66745a;
+  --sand: #eee4d5;
+  --cream: #f5f0e8;
+  --charcoal: #252a27;
+  --soft-gold: #e7d4ad;
+
+  /* Typography */
+  --font-body: var(--font-geist-sans, Arial, sans-serif);
+  --font-heading: var(--font-geist-sans, Arial, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(32, 37, 34, 0.05);
+  --shadow-md: 0 8px 24px rgba(32, 37, 34, 0.08);
+  --shadow-lg: 0 18px 45px rgba(32, 37, 34, 0.12);
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed-fast: 180ms;
+  --speed-base: 300ms;
+  --speed-slow: 600ms;
+
+  /* Gradients */
+  --hero-gradient: linear-gradient(
+    110deg,
+    #002e28 0%,
+    #00473e 55%,
+    #527a68 100%
+  );
+
+  --offer-gradient: linear-gradient(120deg, #003b33 0%, #286653 100%);
+
+  /* Layout */
+  --container-width: 1440px;
+  --section-space: 5rem;
 }
+
+/* ============================================================
+   03. DARK THEME
+============================================================ */
+
+[data-theme="dark"] {
+  --primary: #65a995;
+  --primary-hover: #7db9a7;
+  --accent: #e5c38d;
+
+  --background: #101815;
+  --foreground: #edf2ee;
+  --card: #19231e;
+  --secondary: #222e27;
+  --muted: #222e27;
+  --border: #34443a;
+
+  --primary-foreground: #102019;
+  --secondary-foreground: #edf2ee;
+  --card-foreground: #edf2ee;
+  --muted-foreground: #a8b3aa;
+  --accent-foreground: #202522;
+  --popover: #19231e;
+  --popover-foreground: #edf2ee;
+  --input: #34443a;
+  --ring: #65a995;
+  --destructive: #f87171;
+  --destructive-foreground: #202020;
+  --success: #65b889;
+  --warning: #e5b75f;
+
+  --sage: #273a30;
+  --olive: #a6b89a;
+  --sand: #383126;
+  --cream: #27251f;
+  --charcoal: #edf2ee;
+  --soft-gold: #483c29;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.35);
+
+  --hero-gradient: linear-gradient(
+    110deg,
+    #10241c 0%,
+    #183e30 55%,
+    #285947 100%
+  );
+
+  --offer-gradient: linear-gradient(120deg, #142c22 0%, #234b38 100%);
+}
+
+/* ============================================================
+   04. TAILWIND + SHADCN TOKEN BRIDGE
+============================================================ */
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Fashion colors */
+  --color-sage: var(--sage);
+  --color-olive: var(--olive);
+  --color-sand: var(--sand);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-soft-gold: var(--soft-gold);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Fonts */
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   05. BASE STYLES
+============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    transition:
+      background-color var(--speed-base) ease,
+      color var(--speed-base) ease;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--foreground);
+    font-family: var(--font-heading);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* Scrollbar */
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--secondary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 20px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   06. TYPOGRAPHY SYSTEM
+============================================================ */
+
+@layer components {
+  .heading_xl {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .heading_lg {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .heading_md {
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .heading_sm {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .text_description {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+
+  .text_overline {
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+}
+
+/* ============================================================
+   07. LAYOUT SYSTEM
+============================================================ */
+
+@layer components {
+  .site_container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .section_spacing {
+    padding-block: 3rem;
+  }
+
+  .section_header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section_title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .product_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .category_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* ============================================================
+   08. BUTTON SYSTEM
+============================================================ */
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      color var(--speed-fast) ease,
+      background-color var(--speed-fast) ease,
+      border-color var(--speed-fast) ease,
+      transform var(--speed-fast) ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn_primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn_primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn_outline {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .btn_outline:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+  }
+
+  .btn_accent {
+    background: var(--accent);
+    color: #202522;
+  }
+
+  .btn_accent:hover {
+    filter: brightness(0.95);
+  }
+
+  .btn_dark {
+    background: var(--charcoal);
+    color: var(--background);
+  }
+
+  .btn_dark:hover {
+    opacity: 0.9;
+  }
+
+  .btn_ghost {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .btn_ghost:hover {
+    background: var(--secondary);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .btn_block {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   09. BADGE SYSTEM
+============================================================ */
+
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .badge_sale {
+    background: var(--accent);
+    color: #202522;
+  }
+
+  .badge_new {
+    background: var(--sage);
+    color: #244735;
+  }
+
+  .badge_muted {
+    background: var(--secondary);
+    color: var(--muted-foreground);
+  }
+
+  .badge_danger {
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+    color: var(--destructive);
+  }
+}
+
+/* ============================================================
+   10. FORM SYSTEM
+============================================================ */
+
+@layer components {
+  .form_group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form_label {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .input_field {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    outline: none;
+    transition:
+      border-color var(--speed-fast) ease,
+      box-shadow var(--speed-fast) ease;
+  }
+
+  .input_field::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .input_field:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 15%, transparent);
+  }
+
+  .input_field:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .input_error {
+    border-color: var(--destructive);
+  }
+
+  .form_error {
+    color: var(--destructive);
+    font-size: 0.75rem;
+  }
+
+  .form_hint {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================================
+   11. NAVBAR & BRAND
+============================================================ */
+
+@layer components {
+  .brand_wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .nav_link {
+    position: relative;
+    padding-block: 0.5rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color var(--speed-fast) ease;
+  }
+
+  .nav_link:hover,
+  .nav_link.is-active {
+    color: var(--primary);
+  }
+
+  .nav_link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--speed-base) var(--ease-brand);
+  }
+
+  .nav_link:hover::after,
+  .nav_link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .icon_button {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--foreground);
+    transition: background var(--speed-fast) ease;
+  }
+
+  .icon_button:hover {
+    background: var(--secondary);
+  }
+
+  .announcement_bar {
+    padding: 0.65rem 1rem;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+}
+
+/* ============================================================
+   12. PRODUCT CARD
+============================================================ */
+
+@layer components {
+  .product_card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .product_card_media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    background: var(--secondary);
+  }
+
+  .product_card_image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--speed-slow) var(--ease-brand);
+  }
+
+  .product_card:hover .product_card_image {
+    transform: scale(1.04);
+  }
+
+  .product_card_badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+  }
+
+  .product_card_actions {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all var(--speed-base) ease;
+  }
+
+  .product_card:hover .product_card_actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .product_card_content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-block: 0.85rem;
+  }
+
+  .product_card_category {
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .product_card_title {
+    overflow: hidden;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product_card_price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  .product_card_old-price {
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  .product_card_rating {
+    color: var(--warning);
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   13. FASHION SIZE & COLOR SELECTORS
+============================================================ */
+
+@layer components {
+  .size_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .size_option {
+    display: grid;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0.5rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--speed-fast) ease;
+  }
+
+  .size_option:hover,
+  .size_option.is_selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .size_option:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+
+  .color_list {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .color_option {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .color_option.is-selected {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .color_option_swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+}
+
+/* ============================================================
+   14. CATEGORY CARDS
+============================================================ */
+
+@layer components {
+  .category_card {
+    position: relative;
+    display: flex;
+    min-height: 220px;
+    overflow: hidden;
+    align-items: end;
+    padding: 1.25rem;
+    background: var(--secondary);
+    color: var(--foreground);
+  }
+
+  .category_card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--speed-slow) var(--ease-brand);
+  }
+
+  .category_card:hover img {
+    transform: scale(1.06);
+  }
+
+  .category_card_overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 75%);
+  }
+
+  .category_card_content {
+    position: relative;
+    z-index: 1;
+    color: white;
+  }
+
+  .category_card_title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   15. HERO & PROMOTIONAL SECTIONS
+============================================================ */
+
+@layer components {
+  .hero_section {
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+
+  .hero_content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    max-width: 620px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-block: 4rem;
+  }
+
+  .hero_title {
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .hero_description {
+    max-width: 480px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.8;
+  }
+
+  .offer_banner {
+    overflow: hidden;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--offer-gradient);
+    color: white;
+  }
+
+  .offer_banner h2,
+  .offer_banner p {
+    color: white;
+  }
+
+  .brand_story {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  /* Promotional Banner */
+
+  .offer_section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 4rem;
+    color: var(--foreground);
+  }
+
+  .offer_content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    max-width: 620px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .offer_content .text_overline {
+    color: var(--primary);
+  }
+
+  .offer_content .heading_lg {
+    color: var(--foreground);
+  }
+
+  .offer_content .text_description {
+    max-width: 540px;
+  }
+
+  .offer_content .btn_accent {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ============================================================
+   16. FILTERS & PRODUCT DETAILS
+============================================================ */
+
+@layer components {
+  .filter_panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+  }
+
+  .filter_group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .filter_heading {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .product_gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .product_gallery_main {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--secondary);
+  }
+
+  .product_gallery_main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product_gallery_thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .product_gallery_thumb {
+    width: 70px;
+    flex: none;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .product_gallery_thumb.is_active {
+    border-color: var(--primary);
+  }
+}
+
+/* ============================================================
+   17. CART & CHECKOUT
+============================================================ */
+
+@layer components {
+  .cart_item {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart_item_image {
+    width: 80px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--secondary);
+  }
+
+  .cart_item_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .quantity_control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .quantity_control button {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .quantity_control span {
+    min-width: 32px;
+    text-align: center;
+  }
+
+  .order_summary {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+  }
+
+  .summary_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.65rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .summary_total {
+    border-top: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   18. ADMIN DASHBOARD
+============================================================ */
+
+@layer components {
+  .admin_layout {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .admin_sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.25rem;
+    border-right: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .admin_main {
+    min-width: 0;
+    padding: 1.5rem;
+  }
+
+  .admin_nav_link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    transition: all var(--speed-fast) ease;
+  }
+
+  .admin_nav-link:hover,
+  .admin-nav-link.is-active {
+    background: var(--secondary);
+    color: var(--primary);
+  }
+
+  .stat_card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .admin_table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+  }
+
+  .admin_table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .admin_table th,
+  .admin_table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin_table th {
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .admin_table td {
+    font-size: 0.875rem;
+  }
+
+  .status_pending {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+  }
+
+  .status_completed {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+  }
+
+  .status_cancelled {
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+  }
+}
+
+/* ============================================================
+   19. LOADING & EMPTY STATES
+============================================================ */
+
+@layer components {
+  .skeleton {
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      var(--secondary) 25%,
+      var(--border) 50%,
+      var(--secondary) 75%
+    );
+    background-size: 200% 100%;
+    animation: fashion-shimmer 1.6s linear infinite;
+  }
+
+  .empty_state {
+    display: flex;
+    min-height: 250px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   20. ANIMATIONS
+============================================================ */
+
+/* General fade-up */
+@keyframes fashion_fade_up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* General zoom */
+@keyframes fashion_zoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Hero image reveal */
+@keyframes hero_image_reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hero text reveal */
+@keyframes hero_text_reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes fashion_shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@layer utilities {
+  /* General animations */
+  .animate_fade_up {
+    animation: fashion_fade_up 700ms var(--ease-brand) both;
+  }
+
+  .animate_zoom {
+    animation: fashion_zoom 7s var(--ease-brand) both;
+  }
+
+  /* Hero image */
+  .hero_image_reveal {
+    animation: hero_image_reveal 1800ms var(--ease-brand) both;
+    will-change: transform, opacity;
+  }
+
+  /* Hero text */
+  .hero_text_reveal {
+    animation: hero_text_reveal 850ms var(--ease-brand) both;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* Hover lift */
+  .hover_lift {
+    transition:
+      transform var(--speed-base) var(--ease-brand),
+      box-shadow var(--speed-base) var(--ease-brand);
+  }
+
+  .hover_lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Media zoom */
+  .media_zoom {
+    overflow: hidden;
+  }
+
+  .media_zoom img {
+    transition: transform 700ms var(--ease-brand);
+  }
+
+  .media_zoom:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* ============================================================
+   21. RESPONSIVE SYSTEM
+============================================================ */
+
+@media (min-width: 640px) {
+  .site_container {
+    padding-inline: 1.5rem;
+  }
+
+  .section_spacing {
+    padding-block: 4rem;
+  }
+
+  .product_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .category_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .section_spacing {
+    padding-block: 5rem;
+  }
+
+  .product_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product_gallery {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .product_gallery_thumbs {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .product_gallery_thumb {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site_container {
+    padding-inline: 2rem;
+  }
+
+  .product_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .admin_main {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin_sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .admin_main {
+    padding: 1rem;
+  }
+
+  .section_header {
+    align-items: flex-start;
+  }
+
+  .product_card_actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero_content {
+    padding-block: 3rem;
+  }
+
+  @media (max-width: 639px) {
+    .offer_section {
+      padding-block: 3rem;
+    }
+
+    .offer_content {
+      gap: 1rem;
+    }
+  }
+}
+
+/* ============================================================
+   22. ACCESSIBILITY
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero_image_reveal,
+  .hero_text_reveal,
+  .animate_fade_up,
+  .animate_zoom {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
