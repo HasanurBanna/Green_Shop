@@ -13,3 +13,53 @@ datasource db {
   provider = "mongodb"
   url      = env("DATABASE_URL")
 }
+
+// User Role
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  SUPER_ADMIN
+}
+
+// User Status
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  DELETED
+}
+
+// User Model
+model User {
+  id         String     @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  email      String     @unique
+  password   String
+  phone      String?
+  role       UserRole   @default(CUSTOMER)
+  status     UserStatus @default(ACTIVE)
+  isVerified Boolean    @default(false)
+
+  refreshTokens RefreshToken[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+// Refresh Token Model
+model RefreshToken {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  tokenHash String    @unique
+  userId    String    @db.ObjectId
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
