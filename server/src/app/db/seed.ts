@@ -2,10 +2,9 @@
 
 import bcrypt from "bcryptjs";
 
-import { UserRole, UserStatus } from "../generated/prisma/enums";
+import { UserRole, UserStatus } from "@prisma/client";
 import { env } from "../../config/env";
 import prisma from "../../lib/prisma";
-
 
 async function seedSuperAdmin() {
   const name = env.SUPER_ADMIN_NAME;
