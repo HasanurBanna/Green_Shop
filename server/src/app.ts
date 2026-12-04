@@ -5,8 +5,9 @@ import cookieParser from "cookie-parser";
 import compression from "compression";
 
 import { env } from "./config/env";
-import { globalErrorHandler } from "./app/middlewares/globalErrorHandler";
+
 import notFound from "./app/middlewares/notFound";
+import GlobalErrorHandler from "./app/middlewares/globalErrorHandler";
 
 
 const app: Application = express();
@@ -54,6 +55,6 @@ app.get("/health", (_req, res) => {
 app.use(notFound);
 
 // Global error handler
-app.use(globalErrorHandler);
+app.use(GlobalErrorHandler);
 
 export default app;

@@ -1,9 +1,9 @@
 import type { Request, Response, NextFunction } from "express";
+import { AppError } from "../../errors/AppError";
+
 
 const notFound = (req: Request, _res: Response, next: NextFunction): void => {
-  const error = new Error(`Route not found: ${req.method} ${req.originalUrl}`);
-
-  next(error);
+  next(new AppError(`Route not found: ${req.method} ${req.originalUrl}`, 404));
 };
 
 export default notFound;
