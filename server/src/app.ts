@@ -8,6 +8,7 @@ import { env } from "./config/env";
 
 import notFound from "./app/middlewares/notFound";
 import GlobalErrorHandler from "./app/middlewares/globalErrorHandler";
+import { AllRouter } from "./app/routes";
 
 
 const app: Application = express();
@@ -49,7 +50,7 @@ app.get("/health", (_req, res) => {
 });
 
 // API routes
-// app.use("/api/v1", routes);
+app.use("/api/v1", AllRouter);
 
 // Not found handler
 app.use(notFound);

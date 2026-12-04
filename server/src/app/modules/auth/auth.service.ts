@@ -4,6 +4,6 @@ const authRegister = (data: RegisterInput) => {
   const { name, email, password, phone } = data;
 };
 
-const authService = {
+export const authService = {
   authRegister,
 };
