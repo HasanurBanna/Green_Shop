@@ -1,47 +1,86 @@
 import Container from "@/components/common/Container";
+import { Gem, ShieldCheck, Truck, Headset, ArrowUpRight } from "lucide-react";
 
-
-const features = [
+const benefits = [
   {
-    icon: "✦",
+    id: 1,
+    icon: Gem,
+    number: "01",
     title: "Premium Quality",
-    description: "Carefully selected products with quality in mind.",
+    description:
+      "We carefully select quality products to make sure you get great value with every purchase.",
   },
   {
-    icon: "♧",
-    title: "Easy Shopping",
-    description: "A simple and convenient shopping experience.",
+    id: 2,
+    icon: ShieldCheck,
+    number: "02",
+    title: "Secure Shopping",
+    description:
+      "Enjoy a smooth and secure shopping experience while protecting your personal information.",
   },
   {
-    icon: "↗",
-    title: "Fast Delivery",
-    description: "Reliable delivery for your orders.",
+    id: 3,
+    icon: Truck,
+    number: "03",
+    title: "Reliable Delivery",
+    description:
+      "We make getting your favorite products easy with a convenient delivery experience.",
   },
   {
-    icon: "♡",
+    id: 4,
+    icon: Headset,
+    number: "04",
     title: "Customer Support",
-    description: "We're here to help with your shopping needs.",
+    description:
+      "Have a question? Our support team is ready to help you throughout your shopping journey.",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-spacing">
+    <section className="why_choose_us section_spacing">
       <Container>
-        {/* <SectionTitle
-          subtitle="The Green Shop Experience"
-          title="Why Shop With Us?"
-          description="We focus on making your shopping experience simple and enjoyable."
-        /> */}
+        <div className="why_choose_header">
+          <div className="section_title-group">
+            <span className="text_overline">THE GREENSHOP DIFFERENCE</span>
 
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <div className="feature-card" key={feature.title}>
-              <span className="feature-icon">{feature.icon}</span>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          ))}
+            <h2 className="heading_lg">
+              Shopping Made Better, <br />
+              Every Step of the Way.
+            </h2>
+
+            <p className="text_description">
+              We believe shopping should be simple, enjoyable, and reliable.
+              Discover what makes GreenShop a better place to shop.
+            </p>
+          </div>
+        </div>
+
+        <div className="why_choose_grid">
+          {benefits.map((benefit) => {
+            const Icon = benefit.icon;
+
+            return (
+              <article className="why_choose_card" key={benefit.id}>
+                <div className="why_choose_card_top">
+                  <div className="why_choose_icon">
+                    <Icon size={25} strokeWidth={1.7} />
+                  </div>
+
+                  <span className="why_choose_number">{benefit.number}</span>
+                </div>
+
+                <h3 className="heading_sm">{benefit.title}</h3>
+
+                <p className="text_description">{benefit.description}</p>
+
+                <div className="why_choose_card_line">
+                  <span />
+                  <ArrowUpRight size={17} />
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>

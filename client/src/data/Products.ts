@@ -65,6 +65,7 @@ export const demoProducts: Product[] = [
     price: 2200,
     rating: 4.6,
     reviewCount: 72,
+    badge: "New",
   },
   {
     id: "product-5",
@@ -91,6 +92,7 @@ export const demoProducts: Product[] = [
     price: 1950,
     rating: 4.7,
     reviewCount: 63,
+    badge: "New",
   },
   {
     id: "product-7",
