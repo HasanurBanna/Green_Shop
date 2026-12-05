@@ -11,6 +11,7 @@ import {
   X,
   ShoppingBag,
   UserRound,
+  Leaf,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Container from "../common/Container";
@@ -63,7 +64,9 @@ export default function Navbar() {
         <div className="navbar">
           {/* Logo */}
           <Link href="/" className="navbar_brand" aria-label="GreenShop home">
-            <span className="navbar_brand_icon">G</span>
+            <span className="navbar_brand_icon">
+              <Leaf />
+            </span>
             <span className="navbar_brand_text">
               Green<span>Shop</span>
             </span>

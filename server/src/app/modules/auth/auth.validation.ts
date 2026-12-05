@@ -8,18 +8,12 @@ const register = z.object({
       .min(2, "Name must be at least 2 characters")
       .max(50, "Name cannot exceed 50 characters"),
 
-    email: z.string().email("Invalid email address").toLowerCase(),
+    email: z.email("Invalid email address").toLowerCase(),
 
     password: z
       .string()
       .min(8, "Password must be at least 8 characters")
       .max(128, "Password cannot exceed 128 characters"),
-
-    phone: z
-      .string()
-      .min(10, "Phone number must be at least 10 digits")
-      .max(15, "Phone number cannot exceed 15 digits")
-      .optional(),
   }),
   param: z.object({
     name: z.string(),
@@ -29,7 +23,7 @@ const register = z.object({
 // Login Validation
 const login = z.object({
   body: z.object({
-    email: z.string().email("Invalid email address").toLowerCase(),
+    email: z.email("Invalid email address").toLowerCase(),
 
     password: z.string().min(1, "Password is required"),
   }),
