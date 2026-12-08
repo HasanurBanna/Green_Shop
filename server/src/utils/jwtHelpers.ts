@@ -26,7 +26,7 @@ const verifyToken = (token: string): JwtPayloadData => {
     const decoded = jwt.verify(token, env.JWT_SECRET);
 
     if (typeof decoded === "string") {
-      throw new AppError("Invalid Authonetication", 401);
+      throw new AppError("Invalid authonetication", 401);
     }
 
     const payload = decoded as JwtPayload
@@ -37,7 +37,7 @@ const verifyToken = (token: string): JwtPayloadData => {
       typeof decoded.role !== "string" ||
       !USER_ROLES.includes(payload.role as UserRole)
     ) {
-      throw new AppError("Invalid authentication token", 401);
+      throw new AppError("Invalid authentication", 401);
     }
 
     return {
