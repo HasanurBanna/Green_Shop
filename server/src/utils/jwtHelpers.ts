@@ -2,12 +2,15 @@ import jwt, { type JwtPayload, type SignOptions } from "jsonwebtoken";
 
 import { env } from "../config/env";
 import { AppError } from "../errors/AppError";
+import { UserRole } from "@prisma/client";
 
 export type JwtPayloadData = {
   userId: string;
   email: string;
-  role: string;
+  role: UserRole;
 };
+
+const USER_ROLES = Object.values(UserRole);
 
 const generateToken = (
   payload: JwtPayloadData,
@@ -22,10 +25,17 @@ const verifyToken = (token: string): JwtPayloadData => {
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET);
 
+    if (typeof decoded === "string") {
+      throw new AppError("Invalid Authonetication", 401);
+    }
+
+    const payload = decoded as JwtPayload
+
     if (
-      typeof decoded === "string" ||
       typeof decoded.userId !== "string" ||
-      typeof decoded.email !== "string"
+      typeof decoded.email !== "string" ||
+      typeof decoded.role !== "string" ||
+      !USER_ROLES.includes(payload.role as UserRole)
     ) {
       throw new AppError("Invalid authentication token", 401);
     }
@@ -33,7 +43,7 @@ const verifyToken = (token: string): JwtPayloadData => {
     return {
       userId: decoded.userId,
       email: decoded.email,
-      role: decoded.role,
+      role: decoded.role as UserRole,
     };
   } catch (error) {
     if (error instanceof AppError) {

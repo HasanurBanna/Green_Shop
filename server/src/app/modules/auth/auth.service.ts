@@ -63,15 +63,13 @@ const authLogin = async (date: LoginInput) => {
     throw new AppError("Unauthorized", 401);
   }
 
-  if (!user) {
-    throw new AppError("Your account has been deactivated", 403);
-  }
-
   const isPsswordMatched = await comparePassword(password, user.password);
 
   if (!isPsswordMatched) {
     throw new AppError("Unauthorized", 401);
   }
+
+  
 };
 
 export const authService = {
