@@ -21,7 +21,7 @@ const auth = () => {
       }
 
       // 3. Verify JWT token
-      const verifiedUser = jwtHelpers.verifyToken(token);
+      const verifiedUser = jwtHelpers.verifyAccessToken(token);
 
       // 4. Store user information in request
       req.user = verifiedUser;

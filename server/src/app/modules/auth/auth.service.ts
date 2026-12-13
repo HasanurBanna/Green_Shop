@@ -1,8 +1,8 @@
-import { date } from "zod";
 import { AppError } from "../../../errors/AppError";
 import prisma from "../../../lib/prisma";
 import { comparePassword, hashPassword } from "../../../utils/hashPassword";
 import { LoginInput, RegisterInput } from "./auth.validation";
+import { jwtHelpers } from "../../../utils/jwtHelpers";
 
 // CreateUser
 const authRegister = async (data: RegisterInput) => {
@@ -60,19 +60,53 @@ const authLogin = async (date: LoginInput) => {
   });
 
   if (!user) {
-    throw new AppError("Unauthorized", 401);
+    throw new AppError("Invalid email or password", 401);
   }
 
   const isPsswordMatched = await comparePassword(password, user.password);
 
   if (!isPsswordMatched) {
-    throw new AppError("Unauthorized", 401);
+    throw new AppError("Invalid email or password", 401);
   }
 
-  
+  const jwtPayload = {
+    userId: user.id,
+    email: user.email,
+    role: user.role,
+  };
+
+  const accessToken = jwtHelpers.generateAccessToken(jwtPayload);
+  const refreshToken = jwtHelpers.generateRefreshToken(jwtPayload);
+
+  return {
+    accessToken,
+    refreshToken,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
 };
+
+// Refresh Token Controller
+const refreshAccessToken = async (data: string | undefined) => {
+  const refreshToken = data;
+  if (!refreshToken) {
+    throw new AppError("Token required", 401);
+  }
+
+  const varifiedUser = jwtHelpers.verifyRefreshToken(refreshToken);
+
+  const accessToken = jwtHelpers.generateAccessToken(varifiedUser);
+
+  return accessToken;
+};
+
 
 export const authService = {
   authRegister,
   authLogin,
+  refreshAccessToken,
 };

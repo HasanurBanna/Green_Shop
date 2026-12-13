@@ -10,7 +10,15 @@ router.post(
   RequestValidation.validateRequest(AuthValidation.register),
   AuthController.authRegister,
 );
+router.post(
+  "/refresh-token",
+  // RequestValidation.validateRequest(AuthValidation.register),
+  AuthController.refreshAccessToken,
+);
+router.post(
+  "/logout",
+  // RequestValidation.validateRequest(AuthValidation.register),
+  AuthController.logoutUser,
+);
 
-
-
-export const AuthRouter = router
+export const AuthRouter = router;
