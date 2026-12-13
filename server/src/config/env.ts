@@ -24,6 +24,13 @@ const envSchema = z.object({
   SUPER_ADMIN_NAME: z.string().trim().min(2),
   SUPER_ADMIN_EMAIL: z.string().email().toLowerCase(),
   SUPER_ADMIN_PASSWORD: z.string().min(12),
+
+  // JWT
+  JWT_ACCESS_SECRET: z.string().min(32),
+  JWT_REFRESH_SECRET: z.string().min(32),
+  JWT_ACCESS_EXPIRES_IN: z.string().default("15m"),
+  JWT_REFRESH_EXPIRES_IN: z.string().default("7d"),
+  JWT_REFRESH_TOKEN_TTL_DAYS: z.coerce.number().default(7),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

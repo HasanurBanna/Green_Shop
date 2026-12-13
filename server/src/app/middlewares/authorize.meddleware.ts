@@ -1,6 +1,5 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Response, NextFunction } from "express";
 import type { UserRole } from "@prisma/client";
-import { JwtPayloadData } from "../../utils/jwtHelpers";
 import { AppError } from "../../errors/AppError";
 import { AuthRequest } from "../../types/auth.types";
 

@@ -1,8 +1,17 @@
-import jwt, { type JwtPayload, type SignOptions } from "jsonwebtoken";
+
+import jwt, {
+  type JwtPayload,
+  type SignOptions,
+} from "jsonwebtoken";
 
 import { env } from "../config/env";
 import { AppError } from "../errors/AppError";
 import { UserRole } from "@prisma/client";
+
+
+// ------------------------------------------
+// Types
+// ------------------------------------------
 
 export type JwtPayloadData = {
   userId: string;
@@ -10,56 +19,137 @@ export type JwtPayloadData = {
   role: UserRole;
 };
 
-const USER_ROLES = Object.values(UserRole);
+type TokenType = "access" | "refresh";
+
+type JwtPayloadWithType = JwtPayloadData & {
+  tokenType: TokenType;
+};
+
+// ------------------------------------------
+// Constants
+// ------------------------------------------
+
+const USER_ROLES = new Set<string>(Object.values(UserRole));
+
+const INVALID_TOKEN = "Invalid authentication";
+
+// ------------------------------------------
+// Generate Token
+// ------------------------------------------
 
 const generateToken = (
   payload: JwtPayloadData,
-  expiresIn: SignOptions["expiresIn"] = env.JWT_EXPIRES_IN as SignOptions["expiresIn"],
+  tokenType: TokenType,
 ): string => {
-  return jwt.sign(payload, env.JWT_SECRET, {
-    expiresIn,
-  });
+  const isAccess = tokenType === "access";
+
+  const secret = isAccess
+    ? env.JWT_ACCESS_SECRET
+    : env.JWT_REFRESH_SECRET;
+
+  const expiresIn = (
+    isAccess
+      ? env.JWT_ACCESS_EXPIRES_IN
+      : env.JWT_REFRESH_EXPIRES_IN
+  ) as SignOptions["expiresIn"];
+
+  return jwt.sign(
+    {
+      ...payload,
+      tokenType,
+    },
+    secret,
+    {
+      expiresIn,
+      algorithm: "HS256",
+    },
+  );
 };
 
-const verifyToken = (token: string): JwtPayloadData => {
+// ------------------------------------------
+// Verify Token
+// ------------------------------------------
+
+const verifyToken = (
+  token: string,
+  tokenType: TokenType,
+): JwtPayloadData => {
   try {
-    const decoded = jwt.verify(token, env.JWT_SECRET);
+    const secret =
+      tokenType === "access"
+        ? env.JWT_ACCESS_SECRET
+        : env.JWT_REFRESH_SECRET;
+
+    const decoded = jwt.verify(token, secret, {
+      algorithms: ["HS256"],
+    });
 
     if (typeof decoded === "string") {
-      throw new AppError("Invalid authonetication", 401);
+      throw new AppError(INVALID_TOKEN, 401);
     }
 
-    const payload = decoded as JwtPayload
+    const payload = decoded as JwtPayload & {
+      userId?: unknown;
+      email?: unknown;
+      role?: unknown;
+      tokenType?: unknown;
+    };
 
     if (
-      typeof decoded.userId !== "string" ||
-      typeof decoded.email !== "string" ||
-      typeof decoded.role !== "string" ||
-      !USER_ROLES.includes(payload.role as UserRole)
+      typeof payload.userId !== "string" ||
+      typeof payload.email !== "string" ||
+      typeof payload.role !== "string" ||
+      payload.tokenType !== tokenType ||
+      !USER_ROLES.has(payload.role)
     ) {
-      throw new AppError("Invalid authentication", 401);
+      throw new AppError(INVALID_TOKEN, 401);
     }
 
     return {
-      userId: decoded.userId,
-      email: decoded.email,
-      role: decoded.role as UserRole,
+      userId: payload.userId,
+      email: payload.email,
+      role: payload.role as UserRole,
     };
   } catch (error) {
     if (error instanceof AppError) {
       throw error;
     }
 
-    throw error;
+    throw new AppError("Invalid or expired token", 401);
   }
 };
 
-const decodeToken = (token: string): JwtPayload | string | null => {
-  return jwt.decode(token);
-};
+// ------------------------------------------
+// Access Token
+// ------------------------------------------
+
+const generateAccessToken = (
+  payload: JwtPayloadData,
+): string => generateToken(payload, "access");
+
+const verifyAccessToken = (
+  token: string,
+): JwtPayloadData => verifyToken(token, "access");
+
+// ------------------------------------------
+// Refresh Token
+// ------------------------------------------
+
+const generateRefreshToken = (
+  payload: JwtPayloadData,
+): string => generateToken(payload, "refresh");
+
+const verifyRefreshToken = (
+  token: string,
+): JwtPayloadData => verifyToken(token, "refresh");
+
+// ------------------------------------------
+// Exports
+// ------------------------------------------
 
 export const jwtHelpers = {
-  generateToken,
-  verifyToken,
-  decodeToken,
+  generateAccessToken,
+  generateRefreshToken,
+  verifyAccessToken,
+  verifyRefreshToken,
 };
